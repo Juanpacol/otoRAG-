@@ -11,7 +11,7 @@ services:
     build:
       context: .
       args: { REQS: ingest }
-    command: ["python", "-c", "print('ingesta: pendiente de implementar')"]
+    command: ["python", "-m", "otorag.ingestion.pipeline"]
     volumes: ["otorag_data:/data", "./data/raw:/data/raw:ro"]
     profiles: ["tools"]
 

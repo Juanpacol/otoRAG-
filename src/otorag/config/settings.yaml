@@ -1,12 +1,21 @@
-# Stack elegido por configuración. Valores propuestos, sin confirmar.
-vector_store: pgvector      # pgvector | qdrant
-embeddings: multilingual    # modelo por definir
-reranker: bge               # bge | cohere | none
-llm: tbd                    # pendiente: qué API permite el profesor
+# Stack elegido por configuración. Todo corre local, sin LLM ni API externa.
+embeddings:
+  model: sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+reranker:
+  model: BAAI/bge-reranker-v2-m3-int8   # o "none"
+generator: extractive       # extractive | (llm, futuro)
 chunking:
-  size_tokens: 400
+  size_words: 250           # ~350 tokens
   overlap_pct: 12
 retrieval:
   k: 30
   rerank_top_n: 5
+  rrf_k: 60
+generation:
+  min_rerank_score: 0.0     # bajo este score del reranker => sin evidencia
+  max_passages: 3
 index_version: v0
+paths:
+  raw: data/raw
+  index: data/index
+  eval: data/eval/questions.jsonl
