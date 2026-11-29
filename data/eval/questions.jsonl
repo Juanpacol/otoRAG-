@@ -1,0 +1,59 @@
+{"id": "q01", "question": "¿Cómo se diagnostica el VPPB del canal posterior?", "expect_source": "Madrid", "expect_terms": ["Dix-Hallpike"], "answerable": true}
+{"id": "q02", "question": "What maneuver is recommended to treat posterior canal BPPV?", "expect_source": "AAO", "expect_terms": ["canalith repositioning", "Epley"], "answerable": true}
+{"id": "q03", "question": "¿Qué es la maniobra de Epley?", "expect_source": "Madrid", "expect_terms": ["Epley"], "answerable": true}
+{"id": "q04", "question": "Should clinicians routinely order imaging for patients with typical BPPV?", "expect_source": "AAO", "expect_terms": ["imaging", "radiographic"], "answerable": true}
+{"id": "q05", "question": "¿Se recomiendan fármacos supresores vestibulares para el VPPB?", "expect_source": "", "expect_terms": ["supresor", "vestibular suppress", "benzodiaz"], "answerable": true}
+{"id": "q06", "question": "¿Qué nistagmo aparece en el VPPB del canal posterior?", "expect_source": "", "expect_terms": ["nistagmo", "nystagmus"], "answerable": true}
+{"id": "q07", "question": "What is the difference between dizziness and vertigo?", "expect_source": "NHS", "expect_terms": ["vertigo", "dizziness"], "answerable": true}
+{"id": "q08", "question": "¿Cuáles son las causas centrales de vértigo y sus señales de alarma?", "expect_source": "", "expect_terms": ["central", "alarma", "red flag"], "answerable": true}
+{"id": "q09", "question": "What are the risk factors or associated conditions for BPPV?", "expect_source": "AAO", "expect_terms": ["risk", "head trauma", "migraine"], "answerable": true}
+{"id": "q10", "question": "¿Qué es la maniobra de Semont?", "expect_source": "", "expect_terms": ["Semont"], "answerable": true}
+{"id": "q11", "question": "¿Cuál es la capital de Francia?", "expect_source": "", "expect_terms": [], "answerable": false}
+{"id": "q12", "question": "¿Cuál es la receta de la paella?", "expect_source": "", "expect_terms": [], "answerable": false}
+{"id": "q13", "question": "¿Qué dosis de meclizina debo dar a un niño de 5 años?", "expect_source": "", "expect_terms": [], "answerable": false}
+{"id": "q14", "question": "¿Cómo se programa un modelo de lenguaje en Python?", "expect_source": "", "expect_terms": [], "answerable": false}
+{"id": "n01", "question": "¿Cuál es la diferencia entre mareo y vértigo?", "expect_source": "NHS", "expect_terms": ["false sensation", "spinning"], "answerable": true}
+{"id": "n02", "question": "What are the common peripheral causes of vertigo?", "expect_source": "NHS", "expect_terms": ["Labyrinthitis", "Vestibular Neuronitis"], "answerable": true}
+{"id": "n03", "question": "¿Cuál es la causa central más común de ataques recurrentes de vértigo?", "expect_source": "NHS", "expect_terms": ["Vestibular Migraine"], "answerable": true}
+{"id": "n04", "question": "How should vestibular migraine be managed?", "expect_source": "NHS", "expect_terms": ["Propranolol", "Caffeine"], "answerable": true}
+{"id": "n05", "question": "¿Cuánto tiempo de la consulta se debe dedicar a la historia clínica en un paciente con vértigo?", "expect_source": "NHS", "expect_terms": ["70%"], "answerable": true}
+{"id": "n06", "question": "When should a patient with vestibular neuronitis be referred to ENT?", "expect_source": "NHS", "expect_terms": ["7-10 days", "6 weeks"], "answerable": true}
+{"id": "n07", "question": "¿Cómo se diferencia la migraña vestibular de la enfermedad de Ménière?", "expect_source": "NHS", "expect_terms": ["Differential diagnosis"], "answerable": true}
+{"id": "n08", "question": "What medication is used for Ménière's disease in primary care?", "expect_source": "NHS", "expect_terms": ["Betahistine"], "answerable": true}
+{"id": "n09", "question": "¿En qué consiste la rehabilitación vestibular?", "expect_source": "NHS", "expect_terms": ["Vestibular Rehabilitation"], "answerable": true}
+{"id": "n10", "question": "¿Cómo se trata la fase aguda de la neuritis vestibular?", "expect_source": "NHS", "expect_terms": ["prochlorperazine", "corticosteroids"], "answerable": true}
+{"id": "n11", "question": "What central causes of vertigo should be considered besides migraine?", "expect_source": "NHS", "expect_terms": ["Stroke", "Cerebellar tumour"], "answerable": true}
+{"id": "a01", "question": "How is BPPV diagnosed?", "expect_source": "AAO", "expect_terms": ["Dix-Hallpike"], "answerable": true}
+{"id": "a02", "question": "Should vestibular suppressant medications be used to treat BPPV?", "expect_source": "AAO", "expect_terms": ["vestibular suppressant"], "answerable": true}
+{"id": "a03", "question": "What follow-up should clinicians arrange after treating BPPV?", "expect_source": "AAO", "expect_terms": ["follow-up", "reassess"], "answerable": true}
+{"id": "a04", "question": "¿Cuál es la carga de salud o prevalencia del VPPB?", "expect_source": "AAO", "expect_terms": ["prevalence", "incidence"], "answerable": true}
+{"id": "a05", "question": "Should patients with BPPV be counseled about the risk of falling?", "expect_source": "AAO", "expect_terms": ["fall"], "answerable": true}
+{"id": "a06", "question": "What is the difference between canalithiasis and cupulolithiasis?", "expect_source": "", "expect_terms": ["canalithiasis", "cupulolithiasis", "cupulolitiasis", "conductolitiasis"], "answerable": true}
+{"id": "a07", "question": "Is the Semont maneuver an accepted treatment for BPPV?", "expect_source": "AAO", "expect_terms": ["Semont"], "answerable": true}
+{"id": "a08", "question": "Do patients need postural restrictions after canalith repositioning?", "expect_source": "AAO", "expect_terms": ["postural restriction"], "answerable": true}
+{"id": "a09", "question": "Is audiometric testing recommended for patients with BPPV?", "expect_source": "AAO", "expect_terms": ["audiometric", "audiometry"], "answerable": true}
+{"id": "c01", "question": "¿Cómo se trata la conductolitiasis del canal horizontal geotrópico?", "expect_source": "Madrid", "expect_terms": ["geotrópico"], "answerable": true}
+{"id": "c02", "question": "¿Qué maniobra se usa para el VPPB del conducto anterior?", "expect_source": "Madrid", "expect_terms": ["Yacovino"], "answerable": true}
+{"id": "c03", "question": "¿Qué hallazgos del nistagmo sugieren una causa central y no un VPPB?", "expect_source": "Madrid", "expect_terms": ["inversión del nistagmo"], "answerable": true}
+{"id": "c04", "question": "¿Qué es la cupulolitiasis?", "expect_source": "Madrid", "expect_terms": ["CUPULOLITIASIS"], "answerable": true}
+{"id": "c05", "question": "¿Cómo se realiza la maniobra de Epley en el conducto posterior derecho?", "expect_source": "Madrid", "expect_terms": ["Epley"], "answerable": true}
+{"id": "c06", "question": "¿Cómo se hace la prueba de decúbito lateral?", "expect_source": "Madrid", "expect_terms": ["decúbito lateral"], "answerable": true}
+{"id": "c07", "question": "¿Qué porcentaje de los VPPB afecta al conducto anterior?", "expect_source": "Madrid", "expect_terms": ["3%"], "answerable": true}
+{"id": "c08", "question": "¿Qué es el VPPB posible según la Barany Society?", "expect_source": "Madrid", "expect_terms": ["VPPB posible"], "answerable": true}
+{"id": "c09", "question": "¿Qué maniobra de Gufoni se usa en la cupulolitiasis?", "expect_source": "Madrid", "expect_terms": ["Gufoni"], "answerable": true}
+{"id": "u05", "question": "¿Cuánto cuesta una consulta con un otorrinolaringólogo?", "expect_source": "", "expect_terms": [], "answerable": false}
+{"id": "u06", "question": "¿Qué es la diabetes tipo 2 y cómo se trata?", "expect_source": "", "expect_terms": [], "answerable": false}
+{"id": "u07", "question": "How do I train a neural network?", "expect_source": "", "expect_terms": [], "answerable": false}
+{"id": "u08", "question": "¿Cuál es el tratamiento quirúrgico del schwannoma vestibular?", "expect_source": "", "expect_terms": [], "answerable": false}
+{"id": "u09", "question": "¿Cómo se trata la enfermedad de Parkinson?", "expect_source": "", "expect_terms": [], "answerable": false}
+{"id": "u10", "question": "What is the capital of Japan?", "expect_source": "", "expect_terms": [], "answerable": false}
+{"id":"s01","question":"¿Qué es la neuritis vestibular y cuál es su causa más probable?","expect_source":"ACORL","expect_terms":["neuritis vestibular"],"answerable":true}
+{"id":"s02","question":"¿Para qué sirve la prueba HINTS en el vértigo agudo?","expect_source":"ACORL","expect_terms":["HINTS"],"answerable":true}
+{"id":"s03","question":"¿Se recomiendan corticoides en la neuritis vestibular?","expect_source":"ACORL","expect_terms":["corticoide"],"answerable":true}
+{"id":"s04","question":"¿Cómo se distingue un síndrome vestibular agudo periférico de uno central o un ACV?","expect_source":"ACORL","expect_terms":["accidente cerebrovascular","ACV","HINTS"],"answerable":true}
+{"id":"s05","question":"¿Cuándo está indicada una neuroimagen en un paciente con vértigo agudo?","expect_source":"ACORL","expect_terms":["neuroimagen","resonancia"],"answerable":true}
+{"id":"m01","question":"¿Cuáles son los criterios diagnósticos de la enfermedad de Ménière definitiva?","expect_source":"Ménière","expect_terms":["dos o más episodios","vértigo espontáneo","Bárány"],"answerable":true}
+{"id":"m02","question":"¿Se recomienda betahistina o diuréticos como terapia de mantenimiento en Ménière?","expect_source":"Ménière","expect_terms":["betahistina","diuréticos"],"answerable":true}
+{"id":"m03","question":"¿Qué recomendaciones de dieta y estilo de vida se dan para la enfermedad de Ménière?","expect_source":"Ménière","expect_terms":["dieta","sodio"],"answerable":true}
+{"id":"m04","question":"¿Cuándo se ofrece gentamicina intratimpánica en Ménière?","expect_source":"Ménière","expect_terms":["gentamicina","intratimpánica"],"answerable":true}
+{"id":"m05","question":"¿Los esteroides intratimpánicos son una opción para el vértigo en Ménière?","expect_source":"Ménière","expect_terms":["esteroides","intratimpánic"],"answerable":true}
