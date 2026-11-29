@@ -10,7 +10,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Etapa 2: imagen final mínima, solo el venv y el código
 FROM python:3.11-slim
-ENV PATH="/opt/venv/bin:$PATH" PYTHONUNBUFFERED=1 PYTHONPATH=/app/src
+ENV PATH="/opt/venv/bin:$PATH" PYTHONUNBUFFERED=1 PYTHONPATH=/app/src OTORAG_ROOT=/ FASTEMBED_CACHE_PATH=/data/models
 COPY --from=builder /opt/venv /opt/venv
 WORKDIR /app
 COPY src ./src

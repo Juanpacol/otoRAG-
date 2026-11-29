@@ -1,0 +1,15 @@
+{
+  "corpus": "6 PDFs · 398 chunks",
+  "set": "59 preguntas (49 respondibles, 10 no respondibles)",
+  "variants": [
+    {"name": "BM25", "recall": 0.76, "mrr": 0.64, "e2e": 0.69},
+    {"name": "Vectores", "recall": 0.73, "mrr": 0.55, "e2e": 0.63},
+    {"name": "Híbrido", "recall": 0.80, "mrr": 0.68, "e2e": 0.76},
+    {"name": "Híbrido + reranker", "recall": 0.88, "mrr": 0.81, "e2e": 0.84, "abst_ok": 0.90, "abst_false": 0.02, "sec": 7.98}
+  ],
+  "caveats": [
+    "Preguntas escritas por el equipo, sin revisión médica.",
+    "El acierto se mide por términos esperados, no por juicio clínico.",
+    "Pocas preguntas por patología: no hay conclusiones por separado."
+  ]
+}

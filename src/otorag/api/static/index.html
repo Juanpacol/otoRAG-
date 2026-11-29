@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OtoRAG · Visor de evidencia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141210'/%3E%3Cg fill='none' stroke='%23e5e4e1' stroke-width='1.6'%3E%3Cellipse cx='16' cy='16' rx='11' ry='5'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='5' transform='rotate(60 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='5' transform='rotate(120 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="canals" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="1.4">
+        <ellipse cx="60" cy="60" rx="52" ry="22"/>
+        <ellipse cx="60" cy="60" rx="52" ry="22" transform="rotate(60 60 60)"/>
+        <ellipse cx="60" cy="60" rx="52" ry="22" transform="rotate(120 60 60)"/>
+        <circle cx="60" cy="60" r="7"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="portal">
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" aria-hidden="true"><use href="#canals"/></svg>
+      <span class="brand-name">OtoRAG</span>
+    </div>
+    <p class="top-note">Guías clínicas de vértigo · respuestas citadas · uso educativo</p>
+    <button class="navbtn" id="evalbtn" type="button">Evaluación</button>
+  </header>
+  <dialog id="evalbox" aria-labelledby="evtitle"></dialog>
+
+  <main class="stage">
+    <div class="grid">
+      <!-- Visor de evidencia -->
+      <section class="viewer" aria-label="Visor de evidencia">
+        <div class="frame"><div class="plate vplate">
+          <div class="vhead">
+            <h2 class="title">Visor de evidencia</h2>
+            <span class="vmeta" id="vmeta">sin cita seleccionada</span>
+          </div>
+          <div class="vbody" id="vbody">
+            <div class="vempty" id="vempty">
+              <svg class="vart" aria-hidden="true"><use href="#canals"/></svg>
+              <p>Haz una pregunta y elige una cita.<br>Aquí verás la página de la guía con el pasaje resaltado.</p>
+            </div>
+            <article class="page" id="page" hidden></article>
+          </div>
+          <p class="vfoot">Texto extraído de la guía original. Verifica siempre en el documento completo.</p>
+        </div></div>
+      </section>
+
+      <!-- Panel de consulta -->
+      <section class="panel" aria-label="Consulta">
+        <div class="phead">
+          <svg class="art" id="art" aria-hidden="true"><use href="#canals"/></svg>
+          <h1 class="title">Consulta</h1>
+          <form id="form" class="ask">
+            <label class="sr" for="q">Pregunta</label>
+            <textarea id="q" rows="2" maxlength="1000" placeholder="¿Cómo se trata el VPPB del canal posterior?" required></textarea>
+            <div class="controls">
+              <div class="seg" role="radiogroup" aria-label="Recuperación">
+                <button type="button" role="radio" data-mode="bm25" aria-checked="false">BM25</button>
+                <button type="button" role="radio" data-mode="dense" aria-checked="false">Vectores</button>
+                <button type="button" role="radio" data-mode="hybrid" aria-checked="true">Híbrido</button>
+              </div>
+              <label class="switch"><input type="checkbox" id="rerank" checked><span>Reranker</span></label>
+              <button class="go" id="go" type="submit">Consultar</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="chips" id="chips" aria-label="Ejemplos"></div>
+
+        <div id="result" aria-live="polite">
+          <div class="pipe" id="pipe" hidden></div>
+          <div id="answer"></div>
+        </div>
+
+        <p class="notice">Aviso: información educativa extraída de guías clínicas. No diagnostica, no receta y no reemplaza a un profesional de la salud.</p>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

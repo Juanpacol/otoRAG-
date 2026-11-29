@@ -24,3 +24,4 @@ class Answer:
     text: str
     citations: list[Chunk]
     grounded: bool       # False => "no hay evidencia en las guías"
+    passages: list[dict] = field(default_factory=list)   # [{id, text, key}] para mostrar

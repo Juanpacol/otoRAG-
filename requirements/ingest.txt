@@ -1,1 +1,6 @@
 pypdf
+fonttools
+fastembed
+rank_bm25
+numpy
+pyyaml
