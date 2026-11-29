@@ -8,5 +8,5 @@ class Embedder:
         self._m = TextEmbedding(model_name=model)
 
     def embed(self, texts: list[str]) -> np.ndarray:
-        v = np.array(list(self._m.embed(texts)), dtype=np.float32)
+        v = np.array(list(self._m.embed(texts, batch_size=32)), dtype=np.float32)
         return v / np.linalg.norm(v, axis=1, keepdims=True).clip(min=1e-9)

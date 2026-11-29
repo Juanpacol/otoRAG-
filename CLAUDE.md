@@ -73,5 +73,5 @@ Estado: **implementado v0, local y sin LLM** (ver `settings.yaml`). Cambiar aqu�
 - [x] Set ampliado a 59 preguntas (49 respondibles + 10 no respondibles). [ ] Falta revisión médica.
 - [x] `maternoinfantil_vertigo.pdf` re-descargado e indexado (emisor sin confirmar). Agregado ACORL 2024 (síndrome vestibular agudo, cubre neuritis).
 - [x] Ménière: agregada guía ACORL 2024 (Prieto-Rivera et al., medigraphic), descargada con autorización; licencia por verificar.
-- [ ] Probar `docker compose build` (no verificado).
+- [x] Docker verificado (build, ingesta en volumen, /ask). Puerto 8000 del host puede estar ocupado: usar `-p 8765:8000`.
 - [ ] Informe y exposición (exposiciones desde el 23 nov).
