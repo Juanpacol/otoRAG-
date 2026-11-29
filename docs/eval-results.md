@@ -68,3 +68,6 @@ Corpus: 6 PDFs, 398 chunks. Set: 59 preguntas (49 respondibles, 10 no respondibl
 | hybrid+rerank | 0.88 | 0.81 | 0.84 | 0.90 | 0.02 | 7.98 |
 
 Notas: el set creció y cambió el corpus, así que estos números no son comparables punto a punto con las tablas anteriores. El orden entre variantes se mantiene (hybrid+rerank mejor). Las 5 preguntas nuevas son pocas para concluir algo por patología.
+
+## Limitaciones conocidas
+- **Abstención falsa en `u08`** (schwannoma vestibular, tema cercano fuera del corpus): con las seis fuentes actuales el reranker deja pasar un pasaje irrelevante de ACORL Ménière (p.18, rehabilitación vestibular) y el sistema responde. Es el único negativo que falla (abstención correcta 0.90). No se ajustó `min_rerank_score` para no sobreajustar al set de prueba; una mitigación futura es exigir que los términos clave de la consulta aparezcan en el pasaje citado.

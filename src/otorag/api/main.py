@@ -1,4 +1,5 @@
 import time
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -10,7 +11,6 @@ from pydantic import BaseModel, Field
 
 from otorag.safety import red_flag_alert
 
-app = FastAPI(title="OtoRAG")
 STATIC = Path(__file__).with_name("static")
 
 
@@ -52,7 +52,6 @@ def get_agent(mode: str = "hybrid", rerank: bool = True):
     return build_agent(mode, rerank)
 
 
-@app.on_event("startup")
 def _warm_up() -> None:
     """Carga modelos en segundo plano para que la primera consulta no pague la carga."""
     import threading
@@ -63,6 +62,15 @@ def _warm_up() -> None:
         except Exception:  # el calentamiento nunca debe tumbar el servidor
             pass
     threading.Thread(target=run, daemon=True).start()
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    _warm_up()
+    yield
+
+
+app = FastAPI(title="OtoRAG", lifespan=lifespan)
 
 
 @app.get("/health")
