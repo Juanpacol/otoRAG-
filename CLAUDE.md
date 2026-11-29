@@ -40,17 +40,15 @@ docs/sources.md   data/raw (PDFs, ignorados por git)   data/eval (preguntas)   t
 ```
 
 ## Decisiones de stack
-Estado: **propuesto, sin confirmar**. Cambiar aquí cuando se decida.
+Estado: **implementado v0, local y sin LLM** (ver `settings.yaml`). Cambiar aquí si se decide otra cosa.
 - Lenguaje: Python 3.11+ (el `python3` del sistema es 3.9; usar `python3.11` o un venv).
-- Vector store: pgvector o Qdrant (decidir).
-- BM25: `rank_bm25` o equivalente.
-- Embeddings: multilingüe (consultas en español sobre documentos en inglés).
-- Reranker: BGE (local) o Cohere (hosted, revisar límites gratuitos).
-- Agente: LangGraph.
-- Evaluación: RAGAS o DeepEval.
-- Trazas: Langfuse.
-- Extra opcional: servidor MCP que exponga la búsqueda.
-- LLM/API: pendiente de confirmar qué permite el profesor.
+- Índice: numpy + `rank_bm25`, guardado en `data/index/<versión>` (detrás de `VectorStore`; migrable a Qdrant/pgvector).
+- Embeddings: `paraphrase-multilingual-mpnet-base-v2` (fastembed, ONNX). Reranker: `bge-reranker-v2-m3-int8`, umbral de abstención en `generation.min_rerank_score`.
+- Generación: extractiva (pasajes recortados a oraciones completas, con la oración más relevante resaltada; sin LLM). `Generator` es interfaz: un LLM se enchufa después.
+- Agente: reglas (recupera, verifica score, reformula con glosario es/en). Sin LangGraph.
+- Evaluación: recall@5, MRR y abstención con `python -m otorag.evaluation.run` (resultados en `docs/eval-results.md`).
+- UI: HTML/CSS/JS plano en `src/otorag/api/static/` (visor de evidencia + pipeline + traza), estilo tomado de Ether. Servida por FastAPI en `/`.
+- Pendiente opcional: trazas Langfuse, servidor MCP, LLM/API (confirmar con el profesor).
 
 ## Fuentes candidatas (verificar disponibilidad, licencia y fecha)
 - AAO-HNS: guía VPPB (2008) y guía Ménière (2020).
@@ -69,10 +67,11 @@ Estado: **propuesto, sin confirmar**. Cambiar aquí cuando se decida.
 
 ## Pendientes
 - [ ] Confirmar con el profesor: tema, entregables, rúbrica, fecha y API permitida.
-- [ ] Decidir stack final.
+- [x] Stack v0 local sin LLM (índice numpy+BM25, fastembed, reranker BGE, generador extractivo).
 - [ ] Descargar y revisar fuentes (texto legible, licencia).
-- [ ] Crear estructura del repo y entorno.
-- [ ] Línea base RAG, luego híbrido + reranker.
-- [ ] Set de 30–50 preguntas y evaluación.
-- [ ] Capa de agente.
+- [x] Estructura, línea base, híbrido + reranker, agente por reglas, API.
+- [x] Set ampliado a 59 preguntas (49 respondibles + 10 no respondibles). [ ] Falta revisión médica.
+- [x] `maternoinfantil_vertigo.pdf` re-descargado e indexado (emisor sin confirmar). Agregado ACORL 2024 (síndrome vestibular agudo, cubre neuritis).
+- [x] Ménière: agregada guía ACORL 2024 (Prieto-Rivera et al., medigraphic), descargada con autorización; licencia por verificar.
+- [ ] Probar `docker compose build` (no verificado).
 - [ ] Informe y exposición (exposiciones desde el 23 nov).
