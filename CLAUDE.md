@@ -44,7 +44,7 @@ Estado: **implementado v0, local y sin LLM** (ver `settings.yaml`). Cambiar aqu�
 - Lenguaje: Python 3.11+ (el `python3` del sistema es 3.9; usar `python3.11` o un venv).
 - Índice: numpy + `rank_bm25`, guardado en `data/index/<versión>` (detrás de `VectorStore`; migrable a Qdrant/pgvector).
 - Embeddings: `paraphrase-multilingual-mpnet-base-v2` (fastembed, ONNX). Reranker: `bge-reranker-v2-m3-int8`, umbral de abstención en `generation.min_rerank_score`.
-- Generación: extractiva (pasajes recortados a oraciones completas, con la oración más relevante resaltada; sin LLM). `Generator` es interfaz: un LLM se enchufa después.
+- Generación: extractiva por defecto (local, sin LLM). Opcional `OTORAG_GENERATOR=meta`: síntesis con citas por Muse Spark 1.3 (API de Meta, `META_API_KEY` en `.env`); se abstiene si el LLM dice SIN_EVIDENCIA. Ver `docs/eval-results.md`.
 - Agente: reglas (recupera, verifica score, reformula con glosario es/en). Sin LangGraph.
 - Evaluación: recall@5, MRR y abstención con `python -m otorag.evaluation.run` (resultados en `docs/eval-results.md`).
 - UI: HTML/CSS/JS plano en `src/otorag/api/static/` (visor de evidencia + pipeline + traza), estilo tomado de Ether. Servida por FastAPI en `/`.

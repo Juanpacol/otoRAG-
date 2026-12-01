@@ -25,3 +25,4 @@ class Answer:
     citations: list[Chunk]
     grounded: bool       # False => "no hay evidencia en las guías"
     passages: list[dict] = field(default_factory=list)   # [{id, text, key}] para mostrar
+    summary: str = ""   # síntesis del LLM (vacía con el generador extractivo)
