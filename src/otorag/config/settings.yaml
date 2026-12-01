@@ -1,9 +1,9 @@
-# Stack elegido por configuración. Todo corre local, sin LLM ni API externa.
+# Stack elegido por configuración. Por defecto todo corre local, sin LLM ni API externa.
 embeddings:
   model: sentence-transformers/paraphrase-multilingual-mpnet-base-v2
 reranker:
   model: BAAI/bge-reranker-v2-m3-int8   # o "none"
-generator: extractive       # extractive | (llm, futuro)
+generator: extractive       # extractive | meta (Muse Spark vía API; requiere META_API_KEY). Env: OTORAG_GENERATOR
 chunking:
   size_words: 250           # ~350 tokens
   overlap_pct: 12
@@ -14,6 +14,12 @@ retrieval:
 generation:
   min_rerank_score: 0.0     # bajo este score del reranker => sin evidencia
   max_passages: 3
+  llm:
+    model: muse-spark-1.3   # no usa los datos para mejorar productos (evitar la variante -contributor)
+    base_url: https://api.meta.ai/v1
+    max_tokens: 4000        # el modelo razona antes de responder: con poco, content llega vacío
+    reasoning_effort: low   # ~5 s en vez de ~25 s con la misma calidad en pruebas
+    timeout_s: 60
 index_version: v0
 paths:
   raw: data/raw

@@ -71,3 +71,21 @@ Notas: el set creció y cambió el corpus, así que estos números no son compar
 
 ## Limitaciones conocidas
 - **Abstención falsa en `u08`** (schwannoma vestibular, tema cercano fuera del corpus): con las seis fuentes actuales el reranker deja pasar un pasaje irrelevante de ACORL Ménière (p.18, rehabilitación vestibular) y el sistema responde. Es el único negativo que falla (abstención correcta 0.90). No se ajustó `min_rerank_score` para no sobreajustar al set de prueba; una mitigación futura es exigir que los términos clave de la consulta aparezcan en el pasaje citado.
+
+## Generador con LLM (Muse Spark 1.3, vía API de Meta)
+Activación: `OTORAG_GENERATOR=meta` (clave en `.env` como `META_API_KEY`; por defecto el generador es el extractivo, local). Reproducir: `OTORAG_GENERATOR=meta python -m otorag.evaluation.llm_eval` (detalle por pregunta en `data/eval/llm_results.json`).
+Diseño: la recuperación, el reranker y los pasajes citados son los mismos; el LLM solo redacta una síntesis (≤120 palabras) con citas `[n]` usando únicamente los pasajes, y responde `SIN_EVIDENCIA` si no alcanzan, caso en que el sistema se abstiene. Si la API falla, se vuelve al extractivo.
+
+| métrica (59 preguntas: 49 respondibles, 10 no) | extractivo | LLM |
+|---|---|---|
+| abstención correcta (no respondibles) | 0.90 | **1.00** (10/10, incluye u08) |
+| abstención falsa (respondibles rechazadas) | 0.02 | 0.16 (8/49) |
+| citas válidas (todo `[n]` existe y hay al menos uno) | n/a | 1.00 (41/41) |
+| fidelidad con juez LLM (APOYADA=1, PARCIAL=0.5) | 1.0 por construcción (texto literal) | 0.98 (39 apoyadas, 2 parciales: q03, n06) |
+| respondidas con el término esperado en los pasajes | n/a | 38/41 |
+| latencia por pregunta (mediana / p90) | ~8 s | 12 s / 18 s |
+
+Lectura:
+- La ganancia es seguridad: el LLM actúa como segunda verificación de evidencia y descarta pasajes irrelevantes que el reranker dejaba pasar (u08). El costo es más rechazos falsos: en 6 de las 8 el pasaje recuperado ni siquiera contiene los términos esperados (fallos de recuperación), en las otras 2 (a08, s05) el LLM fue más conservador que el criterio por términos. Rechazadas: n01, n05, a06, a08, c01, c02, c08, s05.
+- Aporta una respuesta redactada y citada en lugar de pasajes sueltos.
+- Limitaciones: el juez de fidelidad es el mismo modelo que genera (sesgo posible); el set de 59 preguntas se usó también para desarrollar, sigue sin revisión médica, y una sola corrida (temperatura 0, pero la API no garantiza determinismo). Las preguntas y pasajes salen a una API externa: las guías son públicas, pero confirmar que el curso lo permite. No se verificó a mano cada síntesis.

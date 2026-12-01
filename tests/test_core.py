@@ -98,3 +98,25 @@ def test_key_sentence_picks_best_overlap():
     s = ["La dieta baja en sal ayuda.", "La maniobra de Epley trata el canal posterior."]
     assert key_sentence("¿Qué es la maniobra de Epley?", s) == s[1]
     assert key_sentence("zzz qqq", s) == ""
+
+
+def test_meta_generator_abstains_degrades_and_synthesizes(monkeypatch):
+    from otorag.generation import llm
+    from otorag.generation.extractive import ExtractiveGenerator
+    from otorag.types import Chunk, Hit
+
+    hit = Hit(Chunk("c1", "El tratamiento es la maniobra de Epley.", "Guía", 1, "v0", "es"), 1.0)
+    gen = llm.MetaGenerator(ExtractiveGenerator(), model="m", base_url="u", max_tokens=1, timeout_s=1)
+
+    monkeypatch.setattr(llm, "chat", lambda *a, **k: "SIN_EVIDENCIA")
+    assert gen.generate("q", [hit]).grounded is False
+
+    def boom(*a, **k):
+        raise OSError("sin red")
+    monkeypatch.setattr(llm, "chat", boom)
+    a = gen.generate("q", [hit])
+    assert a.grounded and a.summary == "" and a.citations
+
+    monkeypatch.setattr(llm, "chat", lambda *a, **k: "Se usa Epley [1].")
+    a = gen.generate("q", [hit])
+    assert a.summary == "Se usa Epley [1]." and "Pasajes citados" in a.text
